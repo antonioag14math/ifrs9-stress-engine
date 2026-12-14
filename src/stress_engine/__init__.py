@@ -1,3 +1,4 @@
+from .audit_store import AuditStore, compute_portfolio_hash
 from .basel_capital import (
     CET1Impact,
     basel_asset_correlation,
@@ -16,6 +17,14 @@ from .ifrs9 import (
 )
 from .lgd import frye_jacobs_lgd
 from .macro import SEGMENT_BETAS, compute_systematic_factors
+from .portfolio import (
+    OPTIONAL_PORTFOLIO_COLUMNS,
+    REQUIRED_PORTFOLIO_COLUMNS,
+    PortfolioValidationError,
+    generate_european_portfolio,
+    load_portfolio_csv,
+    validate_portfolio_df,
+)
 from .schemas import (
     CapitalConfig,
     MacroEquilibrium,
@@ -28,13 +37,17 @@ from .schemas import (
 from .vasicek import vasicek_pit_pd
 
 __all__ = [
+    "OPTIONAL_PORTFOLIO_COLUMNS",
     "REQUIRED_COLUMNS",
+    "REQUIRED_PORTFOLIO_COLUMNS",
     "SEGMENT_BETAS",
+    "AuditStore",
     "CET1Impact",
     "CapitalConfig",
     "MacroEquilibrium",
     "MacroPath",
     "Portfolio",
+    "PortfolioValidationError",
     "ScenarioECL",
     "ScenarioResult",
     "Segment",
@@ -42,14 +55,18 @@ __all__ = [
     "StressTestResult",
     "basel_asset_correlation",
     "compute_cet1_impact",
+    "compute_portfolio_hash",
     "compute_rwa",
     "compute_scenario_ecl",
     "compute_systematic_factors",
     "default_eba_config",
     "frye_jacobs_lgd",
+    "generate_european_portfolio",
     "irb_capital_requirement",
+    "load_portfolio_csv",
     "maturity_adjustment",
     "prepare_portfolio",
     "run_stress_test",
+    "validate_portfolio_df",
     "vasicek_pit_pd",
 ]
