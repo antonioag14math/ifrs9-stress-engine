@@ -146,7 +146,7 @@ def _render_sidebar() -> tuple[pd.DataFrame, StressTestConfig]:
             data=_cached_sample_csv_bytes(),
             file_name="sample_portfolio.csv",
             mime="text/csv",
-            use_container_width=True,
+            width="stretch",
         )
         uploaded = st.sidebar.file_uploader("Upload loan tape (.csv)", type=["csv"])
         if uploaded is not None:
@@ -368,10 +368,10 @@ def main() -> None:
                 tax_rate=config.capital.tax_rate,
                 srep_threshold=config.capital.srep_threshold,
             )
-            st.plotly_chart(waterfall_fig, use_container_width=True)
+            st.plotly_chart(waterfall_fig, width="stretch")
         with col_right:
             scen_fig = build_scenario_ecl_figure(result)
-            st.plotly_chart(scen_fig, use_container_width=True)
+            st.plotly_chart(scen_fig, width="stretch")
 
         total_ead = float(portfolio_df["ead"].sum())
         scen_table = pd.DataFrame(
@@ -391,7 +391,7 @@ def main() -> None:
             ]
         )
         st.subheader("Scenario Comparison Summary")
-        st.dataframe(scen_table, use_container_width=True, hide_index=True)
+        st.dataframe(scen_table, width="stretch", hide_index=True)
 
     # --- Tab 2: IFRS 9 Staging & Migration ---
     with tab_stage:
@@ -409,12 +409,12 @@ def main() -> None:
         with col_m1:
             st.plotly_chart(
                 build_migration_heatmap(sel_result.migration_matrix, selected_name),
-                use_container_width=True,
+                width="stretch",
             )
         with col_m2:
             st.plotly_chart(
                 build_stage_breakdown_figure(stage_summary, selected_name),
-                use_container_width=True,
+                width="stretch",
             )
 
         display_stage = stage_summary.copy()
@@ -430,7 +430,7 @@ def main() -> None:
             "ECL Share (%)",
             "Coverage Ratio (%)",
         ]
-        st.dataframe(display_stage, use_container_width=True, hide_index=True)
+        st.dataframe(display_stage, width="stretch", hide_index=True)
 
     # --- Tab 3: Macro Sensitivity & Convexity ---
     with tab_convex:
@@ -452,7 +452,7 @@ def main() -> None:
 
         st.plotly_chart(
             build_convexity_figure(curve_df, eq_ecl, sym_weighted_ecl, z_band),
-            use_container_width=True,
+            width="stretch",
         )
         st.info(
             f"**Jensen's Inequality Verification (±{z_band:.2f}σ symmetric shock):** "
@@ -500,13 +500,13 @@ def main() -> None:
             f"Showing top {min(top_n, len(filtered)):,} of {len(filtered):,} matching loans "
             "(sorted by stressed ECL descending)."
         )
-        st.dataframe(filtered.head(top_n), use_container_width=True, hide_index=True)
+        st.dataframe(filtered.head(top_n), width="stretch", hide_index=True)
 
         st.divider()
         st.subheader("Board-Ready Reporting & Audit Persistence")
         btn1, btn2, btn3 = st.columns(3)
         with btn1:
-            if st.button("Log Current Run to DuckDB Audit Trail", use_container_width=True):
+            if st.button("Log Current Run to DuckDB Audit Trail", width="stretch"):
                 store = AuditStore(db_path=DEFAULT_AUDIT_DB)
                 new_run_id = store.log_run(portfolio_df, config, result)
                 st.session_state["last_run_id"] = new_run_id
@@ -522,7 +522,7 @@ def main() -> None:
                 data=pdf_bytes,
                 file_name="ifrs9_stress_test_executive_report.pdf",
                 mime="application/pdf",
-                use_container_width=True,
+                width="stretch",
             )
         with btn3:
             xlsx_bytes = build_excel_report(portfolio_df, config, result, run_id=run_id_tag)
@@ -531,7 +531,7 @@ def main() -> None:
                 data=xlsx_bytes,
                 file_name="ifrs9_stress_test_report.xlsx",
                 mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-                use_container_width=True,
+                width="stretch",
             )
 
     # --- Tab 5: Audit Trail (DuckDB) ---
@@ -545,7 +545,7 @@ def main() -> None:
                 "or call `POST /api/v1/stress-test/run` via the FastAPI service to record runs."
             )
         else:
-            st.dataframe(runs_df, use_container_width=True, hide_index=True)
+            st.dataframe(runs_df, width="stretch", hide_index=True)
             chosen_id = st.selectbox("Inspect audit record", runs_df["run_id"].tolist())
             if chosen_id:
                 record = store.get_run(chosen_id)
