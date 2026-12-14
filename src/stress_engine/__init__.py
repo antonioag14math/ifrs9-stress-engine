@@ -25,6 +25,7 @@ from .portfolio import (
     load_portfolio_csv,
     validate_portfolio_df,
 )
+from .reporting import build_excel_report, build_executive_pdf_report
 from .schemas import (
     CapitalConfig,
     MacroEquilibrium,
@@ -54,6 +55,8 @@ __all__ = [
     "StressTestConfig",
     "StressTestResult",
     "basel_asset_correlation",
+    "build_excel_report",
+    "build_executive_pdf_report",
     "compute_cet1_impact",
     "compute_portfolio_hash",
     "compute_rwa",
